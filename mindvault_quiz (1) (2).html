@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindVault — The Ultimate Quiz Arena</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+:root{--gold:#e9bd62;--gold2:#ffe3a0;--bg:#090909;--panel:#141414;--muted:#9a958b;--line:#302719}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#342511 0,transparent 42%),var(--bg);color:#f7f1e6;font-family:'DM Sans',sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 24px}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font:800 19px Orbitron,sans-serif;letter-spacing:2px;color:var(--gold)}.logo span{color:#fff}
+.navright{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:13px}.navright a{color:inherit;text-decoration:none}.navright a:hover{color:var(--gold)}
+.pill{border:1px solid #6b5228;color:var(--gold);padding:9px 15px;border-radius:30px}
+.hero{min-height:560px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:25px;padding:55px 0 45px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font:800 clamp(42px,6vw,72px)/1.06 Orbitron,sans-serif;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#aaa397;max-width:520px;line-height:1.8;font-size:16px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:14px 22px;font-weight:700;background:linear-gradient(110deg,var(--gold),var(--gold2));color:#17120a;box-shadow:0 8px 30px #dcae4530}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#171512;border:1px solid #574321;color:var(--gold);box-shadow:none}
+.brainStage{height:390px;display:grid;place-items:center;position:relative;overflow:hidden}.orbit{position:absolute;width:310px;height:310px;border:1px solid #c99c4930;border-radius:50%;animation:spin 22s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #c99c4928;border-radius:50%;inset:28px}.orbit:after{inset:60px}.brain{font-size:170px;filter:drop-shadow(0 0 18px #e4b44b80);animation:float 3s ease-in-out infinite;z-index:1}.brain:after{content:"";position:absolute}
+.particle{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:pulse 2s infinite}.p1{top:20%;left:22%}.p2{right:18%;top:28%;animation-delay:.7s}.p3{bottom:18%;left:28%;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-15px) rotate(3deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.2;transform:scale(.5)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:5px 0 70px}.stat{background:linear-gradient(145deg,#181613,#101010);border:1px solid var(--line);padding:20px;border-radius:12px}.stat b{font:700 25px Orbitron;color:var(--gold)}.stat small{display:block;color:var(--muted);margin-top:7px;letter-spacing:1px}
+section{padding:35px 0 65px}.sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}.sectionHead h2{font:700 28px Orbitron;margin:8px 0}.sectionHead p{color:var(--muted);margin:0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.cat{background:linear-gradient(145deg,#1a1814,#101010);border:1px solid #49391f;border-radius:14px;padding:25px;transition:.2s}.cat:hover{transform:translateY(-5px);border-color:var(--gold)}.cat .symbol{font-size:30px}.cat h3{font:600 18px Orbitron;margin:18px 0 8px}.cat p{color:var(--muted);font-size:13px;line-height:1.6}.levels{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.level{font-size:10px;letter-spacing:.5px;border:1px solid #554321;color:var(--gold);padding:6px 9px;border-radius:20px}.cat button{width:100%;margin-top:6px}
+#about{border-top:1px solid #ffffff12;color:var(--muted);line-height:1.8}#about strong{color:var(--gold)}
+footer{padding:25px 0;border-top:1px solid #ffffff12;color:#716c63;font-size:12px;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:18px;z-index:5;backdrop-filter:blur(8px)}.modal.show{display:grid}.dialog{width:min(650px,100%);max-height:92vh;overflow:auto;background:#15130f;border:1px solid #70562c;border-radius:16px;padding:27px;box-shadow:0 20px 90px #000}.dialog h2{font:700 22px Orbitron;color:var(--gold);margin:0 0 18px}.dialog p{color:#b4ad9f;line-height:1.6}.field{width:100%;background:#090909;border:1px solid #4a3a22;color:white;padding:13px;border-radius:8px;margin:8px 0 15px;outline:none}.field:focus{border-color:var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.timer{font:700 20px Orbitron;color:var(--gold)}.bar{height:5px;background:#383027;border-radius:10px;margin:15px 0 22px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold);width:100%;transition:width 1s linear}.answers{display:grid;gap:10px;margin:20px 0}.answer{background:#201d18;border:1px solid #49402f;color:#eee;padding:13px 15px;border-radius:8px;text-align:left}.answer:hover{border-color:var(--gold);color:var(--gold)}.answer.correct{border-color:#68b889;background:#12251a}.answer.wrong{border-color:#b96b5c;background:#291714}.answer:disabled{cursor:default}.feedback{min-height:24px;color:var(--gold);font-size:13px}.hidden{display:none!important}.reportScore{font:800 44px Orbitron;color:var(--gold)}.record{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff12;color:#ddd}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px}.brainStage{height:250px;grid-row:1}.brain{font-size:125px}.orbit{width:230px;height:230px}.stats{margin-bottom:40px}.cards{grid-template-columns:1fr}.navright a{display:none}.hero h1{font-size:43px}.sectionHead{display:block}.sectionHead p{margin-top:8px}footer{gap:10px;flex-direction:column}}
+</style></head>
+<body>
+<div class="wrap">
+<nav><div class="logo">MIND<span>VAULT</span></div><div class="navright"><a href="#arena">THE ARENA</a><a href="#about">ABOUT</a><span class="pill" id="userBadge">GUEST PLAYER</span></div></nav>
+<header class="hero">
+<div><div class="eyebrow">✦ THINK SHARP. PLAY SMART. ✦</div><h1>UNLOCK YOUR<br><em>INNER GENIUS.</em></h1><p>Three arenas. Thirty challenges. One mind. Test what you know, beat your best score, and claim your place on the leaderboard.</p><div class="actions"><button class="btn" onclick="startLogin()">ENTER THE ARENA&nbsp; ↗</button><a href="#arena"><button class="btn secondary">EXPLORE CATEGORIES</button></a></div></div>
+<div class="brainStage"><div class="orbit"></div><i class="particle p1"></i><i class="particle p2"></i><i class="particle p3"></i><div class="brain">🧠</div></div>
+</header>
+<div class="stats"><div class="stat"><b>03</b><small>QUIZ CATEGORIES</small></div><div class="stat"><b>30</b><small>UNIQUE QUESTIONS</small></div><div class="stat"><b>∞</b><small>CHANCES TO IMPROVE</small></div></div>
+<section id="arena"><div class="sectionHead"><div><div class="eyebrow">CHOOSE YOUR CHALLENGE</div><h2>THE QUIZ ARENA</h2></div><p>Pick a category, then choose your difficulty.</p></div>
+<div class="cards">
+<article class="cat"><div class="symbol">⚽</div><h3>FOOTBALL</h3><p>Clubs, legends, tournaments and unforgettable moments.</p><div class="levels"><span class="level">EASY</span><span class="level">HARD</span><span class="level">IMPOSSIBLE</span></div><button class="btn" onclick="choose('football')">PLAY FOOTBALL</button></article>
+<article class="cat"><div class="symbol">🌍</div><h3>GEOGRAPHY</h3><p>Explore countries, capitals, oceans and the wider world.</p><div class="levels"><span class="level">EASY</span><span class="level">HARD</span><span class="level">IMPOSSIBLE</span></div><button class="btn" onclick="choose('geography')">PLAY GEOGRAPHY</button></article>
+<article class="cat"><div class="symbol">✦</div><h3>GENERAL KNOWLEDGE</h3><p>Science, history, inventions and fascinating facts.</p><div class="levels"><span class="level">EASY</span><span class="level">HARD</span><span class="level">IMPOSSIBLE</span></div><button class="btn" onclick="choose('general')">PLAY GENERAL</button></article>
+</div></section>
+<section id="about"><div class="eyebrow">OUR MISSION</div><h2 style="font:700 25px Orbitron;color:#f7f1e6">ABOUT MINDVAULT</h2><p>MindVault is a quiz experience built for curious minds. Challenge yourself across football, geography and general knowledge, then track your personal best. <strong>Created by AmirAli.</strong></p></section>
+<footer><span>© 2026 MINDVAULT QUIZ ARENA</span><span>BUILT FOR CURIOUS MINDS · BY AMIRALI</span></footer>
+</div>
+<div class="modal" id="modal"><div class="dialog">
+<div id="loginPane"><h2>WELCOME, PLAYER</h2><p>Choose a username to save your scores and personal records on this device.</p><input class="field" id="username" maxlength="18" placeholder="Enter your username"><button class="btn" onclick="login()">CONTINUE →</button></div>
+<div id="levelPane" class="hidden"><h2 id="levelTitle">CHOOSE DIFFICULTY</h2><p>Each difficulty has 10 questions. You have 20 seconds per question.</p><div class="answers"><button class="answer" onclick="begin('easy')">✦ EASY <small> · Warm up</small></button><button class="answer" onclick="begin('hard')">✦ HARD <small> · Think deeper</small></button><button class="answer" onclick="begin('impossible')">✦ IMPOSSIBLE <small> · Expert only</small></button></div></div>
+<div id="quizPane" class="hidden"><div class="row"><span class="eyebrow" id="quizLabel">FOOTBALL · EASY</span><span class="timer" id="timer">20s</span></div><div class="bar"><span id="timeBar"></span></div><div class="row"><p id="questionCount">QUESTION 1 / 10</p><p id="scoreNow">SCORE: 0</p></div><h2 id="question">Question text</h2><div class="answers" id="answerList"></div><div class="feedback" id="feedback"></div><button id="nextBtn" class="btn hidden" onclick="nextQuestion()">NEXT QUESTION →</button></div>
+<div id="resultPane" class="hidden"><div class="eyebrow">CHALLENGE COMPLETE</div><h2>YOUR RESULT</h2><div class="reportScore" id="finalScore">0/10</div><p id="resultMessage"></p><div id="review"></div><div class="actions"><button class="btn" onclick="closeModal()">BACK TO ARENA</button><button class="btn secondary" onclick="retry()">PLAY AGAIN</button></div></div>
+</div></div>
+<script>
+const bank={
+football:{
+easy:[
+['How many players does one football team have on the pitch at the start?', ['9','10','11','12'],2],
+['Which country won the 2022 FIFA World Cup?',['France','Argentina','Brazil','Germany'],1],
+['What is the usual duration of a football match, excluding added time?',['80 minutes','90 minutes','100 minutes','60 minutes'],1],
+['Which body governs world football?',['FIFA','FIBA','ICC','UEFA'],0],
+['Which card means a player is sent off?',['Blue','Yellow','Red','Green'],2],
+['What is the name of the trophy awarded in the UEFA Champions League?',['The Cup','European Shield','European Champion Clubs’ Cup','Golden Ball'],2],
+['Which position is usually allowed to handle the ball inside their own penalty area?',['Defender','Goalkeeper','Striker','Midfielder'],1],
+['How often is the men’s FIFA World Cup normally held?',['Every 2 years','Every 3 years','Every 4 years','Every 5 years'],2],
+['What is it called when a player scores three goals in one match?',['Hat-trick','Brace','Treble save','Clean sheet'],0],
+['Which country is famously associated with the club FC Barcelona?',['Italy','Portugal','Spain','France'],2]],
+hard:[
+['Which nation won the first FIFA World Cup in 1930?',['Brazil','Uruguay','Italy','Argentina'],1],
+['Which club has won the most English top-flight league titles?',['Liverpool','Arsenal','Manchester United','Chelsea'],2],
+['Who scored the “Hand of God” goal?',['Pelé','Diego Maradona','Johan Cruyff','Zinedine Zidane'],1],
+['Which country hosted the 1998 FIFA World Cup?',['Germany','France','Mexico','Japan'],1],
+['What is the maximum number of substitutions generally permitted in modern top-level matches under the five-substitute rule?',['3','4','5','6'],2],
+['Which club plays its home matches at Signal Iduna Park?',['Bayern Munich','Borussia Dortmund','RB Leipzig','Schalke 04'],1],
+['Who won the 2010 FIFA World Cup?',['Netherlands','Germany','Spain','Brazil'],2],
+['Which goalkeeper won the 2002 FIFA World Cup with Brazil?',['Dida','Júlio César','Cláudio Taffarel','Marcos'],3],
+['Which nation has won the most men’s Copa América titles as of 2024?',['Brazil','Argentina','Uruguay','Chile'],1],
+['In which year was the UEFA Champions League rebranded from the European Cup?',['1988','1990','1992','1995'],2]],
+impossible:[
+['Who scored the fastest goal in FIFA World Cup history?',['Hakan Şükür','Miroslav Klose','Clint Dempsey','Bryan Robson'],0],
+['Which club won the 1986 European Cup final?',['Barcelona','Steaua București','Dynamo Kyiv','Benfica'],1],
+['Who was the first player to score in five different men’s World Cups?',['Lionel Messi','Cristiano Ronaldo','Pelé','Miroslav Klose'],1],
+['Which country did Iraq defeat in the 2007 AFC Asian Cup final?',['Japan','South Korea','Saudi Arabia','Australia'],2],
+['Who scored the winning goal in the 1999 UEFA Champions League final?',['Ole Gunnar Solskjær','Teddy Sheringham','Ryan Giggs','David Beckham'],0],
+['Which team did Leicester City beat to win the 2015–16 Premier League title race’s decisive final match?',['Everton','Chelsea','Manchester United','Sunderland'],1],
+['Who was the first African to win the Ballon d’Or?',['Samuel Eto’o','George Weah','Didier Drogba','Abedi Pelé'],1],
+['Which nation finished fourth at the 2002 FIFA World Cup?',['Turkey','South Korea','Spain','Portugal'],0],
+['Which club did Ajax defeat in the 1995 Champions League final?',['AC Milan','Juventus','Bayern Munich','Real Madrid'],0],
+['Who coached Greece to victory at Euro 2004?',['Otto Rehhagel','Fernando Santos','Guus Hiddink','Rinus Michels'],0]]},
+geography:{
+easy:[
+['What is the capital of Japan?',['Seoul','Tokyo','Beijing','Bangkok'],1],
+['Which is the largest ocean on Earth?',['Atlantic','Indian','Arctic','Pacific'],3],
+['On which continent is Egypt primarily located?',['Asia','Europe','Africa','South America'],2],
+['Which country is famous for the city of Paris?',['Italy','France','Belgium','Austria'],1],
+['What is the longest river in South America?',['Nile','Amazon','Yangtze','Danube'],1],
+['Which country has a maple leaf on its national flag?',['Canada','Norway','Denmark','Finland'],0],
+['Mount Everest is part of which mountain range?',['Andes','Alps','Himalayas','Rockies'],2],
+['What is the capital of Australia?',['Sydney','Melbourne','Canberra','Perth'],2],
+['Which is the largest continent by area?',['Africa','Asia','Europe','North America'],1],
+['The Sahara Desert is in which continent?',['Africa','Asia','Australia','Europe'],0]],
+hard:[
+['Which country is completely surrounded by South Africa?',['Eswatini','Lesotho','Botswana','Namibia'],1],
+['What is the capital of Kazakhstan?',['Almaty','Astana','Tashkent','Bishkek'],1],
+['Which strait separates Spain and Morocco?',['Bosphorus','Gibraltar','Malacca','Hormuz'],1],
+['Which African country has the largest population?',['Egypt','Ethiopia','Nigeria','DR Congo'],2],
+['Lake Baikal is located in which country?',['Mongolia','Russia','Kazakhstan','China'],1],
+['Which is the smallest independent country in the world by area?',['Monaco','Nauru','Vatican City','San Marino'],2],
+['The Atacama Desert is primarily in which country?',['Peru','Chile','Bolivia','Argentina'],1],
+['Which river flows through Baghdad?',['Nile','Euphrates','Jordan','Tigris'],3],
+['Which country has the most time zones when overseas territories are included?',['Russia','United States','France','China'],2],
+['What is the capital of Bhutan?',['Thimphu','Paro','Dhaka','Kathmandu'],0]],
+impossible:[
+['Which country contains the autonomous region of Gagauzia?',['Georgia','Moldova','Romania','Ukraine'],1],
+['What is the world’s deepest known ocean trench?',['Tonga Trench','Java Trench','Mariana Trench','Puerto Rico Trench'],2],
+['Which African nation was formerly called Dahomey?',['Benin','Togo','Gabon','Guinea'],0],
+['Which is the only sea with no land coastline?',['Sargasso Sea','Coral Sea','Tasman Sea','Arabian Sea'],0],
+['Which country’s exclave is Nakhchivan?',['Armenia','Azerbaijan','Turkey','Iran'],1],
+['Which capital city lies closest to the Equator?',['Quito','Nairobi','Singapore','Brasília'],0],
+['The Wakhan Corridor belongs to which country?',['Pakistan','Tajikistan','Afghanistan','Kyrgyzstan'],2],
+['Which island is shared by Haiti and the Dominican Republic?',['Jamaica','Cuba','Hispaniola','Borneo'],2],
+['Which country has the longest coastline in mainland Africa?',['Somalia','South Africa','Morocco','Mozambique'],0],
+['Which two countries share the world’s longest international land border?',['China and Russia','United States and Canada','Argentina and Chile','India and Bangladesh'],1]]},
+general:{
+easy:[
+['What is the chemical symbol for water?',['CO₂','H₂O','O₂','NaCl'],1],
+['How many days are in a leap year?',['364','365','366','367'],2],
+['Which planet is known as the Red Planet?',['Venus','Mars','Jupiter','Mercury'],1],
+['What do bees produce?',['Milk','Silk','Honey','Wax only'],2],
+['Which organ pumps blood around the human body?',['Lungs','Brain','Heart','Liver'],2],
+['How many sides does a hexagon have?',['5','6','7','8'],1],
+['What is the largest mammal?',['African elephant','Blue whale','Giraffe','Orca'],1],
+['Which gas do plants absorb from the atmosphere?',['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],2],
+['What is the freezing point of water at standard pressure?',['0°C','10°C','32°C','100°C'],0],
+['Which instrument has keys, pedals and strings?',['Flute','Piano','Drum','Trumpet'],1]],
+hard:[
+['What is the SI unit of electrical resistance?',['Volt','Ampere','Ohm','Watt'],2],
+['Who wrote the novel “1984”?',['Aldous Huxley','George Orwell','Ray Bradbury','J.R.R. Tolkien'],1],
+['Which element has atomic number 79?',['Silver','Platinum','Gold','Copper'],2],
+['In which year did the Berlin Wall fall?',['1987','1988','1989','1991'],2],
+['What is the process by which plants lose water vapor through leaves?',['Respiration','Transpiration','Photosynthesis','Fermentation'],1],
+['Which mathematician is associated with the incompleteness theorems?',['Alan Turing','Kurt Gödel','David Hilbert','John Nash'],1],
+['What is the largest internal organ in the human body?',['Brain','Liver','Lung','Kidney'],1],
+['Which civilization developed cuneiform writing?',['Ancient Egyptians','Sumerians','Romans','Minoans'],1],
+['What is the name of the boundary around a black hole beyond which light cannot escape?',['Singularity','Event horizon','Accretion disk','Photon belt'],1],
+['Which composer wrote The Four Seasons?',['Mozart','Bach','Vivaldi','Chopin'],2]],
+impossible:[
+['Which particle carries the strong nuclear force?',['Photon','Gluon','W boson','Graviton'],1],
+['What is the approximate value of Avogadro’s constant?',['6.022 × 10²³','3.14 × 10⁸','9.81 × 10²','1.602 × 10⁻¹⁹'],0],
+['Who proved the Poincaré conjecture?',['Andrew Wiles','Grigori Perelman','Terence Tao','Edward Witten'],1],
+['Which treaty ended the Thirty Years’ War in 1648?',['Treaty of Utrecht','Peace of Westphalia','Treaty of Versailles','Peace of Augsburg'],1],
+['What is the SI base unit of luminous intensity?',['Lumen','Lux','Candela','Nit'],2],
+['Which moon has stable lakes of liquid methane and ethane?',['Europa','Titan','Io','Enceladus'],1],
+['Who formulated the uncertainty principle?',['Niels Bohr','Erwin Schrödinger','Werner Heisenberg','Max Planck'],2],
+['Which language family does Finnish belong to?',['Germanic','Slavic','Uralic','Romance'],2],
+['What is the name of the boundary between Earth’s crust and mantle?',['Gutenberg discontinuity','Mohorovičić discontinuity','Lehmann boundary','Conrad line'],1],
+['Which mathematician introduced the symbol ∞ in its modern mathematical use?',['Leonhard Euler','John Wallis','Carl Gauss','Blaise Pascal'],1]]}
+};
+let user='',category='',difficulty='',questions=[],index=0,score=0,timer=null,remaining=20,history=[];
+const $=id=>document.getElementById(id);
+function startLogin(){ $('modal').classList.add('show');$('loginPane').classList.remove('hidden');$('levelPane').classList.add('hidden');$('quizPane').classList.add('hidden');$('resultPane').classList.add('hidden');if(user)$('username').value=user;}
+function login(){let n=$('username').value.trim();if(!n){$('username').focus();return}user=n;localStorage.setItem('mv_user',user);$('userBadge').textContent=user.toUpperCase();$('loginPane').classList.add('hidden');$('levelPane').classList.remove('hidden')}
+function choose(c){category=c;startLogin();$('levelTitle').textContent=c.toUpperCase()+' · CHOOSE DIFFICULTY';if(user){$('loginPane').classList.add('hidden');$('levelPane').classList.remove('hidden')}}
+function begin(d){if(!user){$('levelPane').classList.add('hidden');$('loginPane').classList.remove('hidden');return}difficulty=d;questions=bank[category][d];index=0;score=0;history=[];$('levelPane').classList.add('hidden');$('quizPane').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){clearInterval(timer);remaining=20;let q=questions[index];$('quizLabel').textContent=category.toUpperCase()+' · '+difficulty.toUpperCase();$('timer').textContent='20s';$('timeBar').style.width='100%';$('questionCount').textContent=`QUESTION ${index+1} / 10`;$('scoreNow').textContent='SCORE: '+score;$('question').textContent=q[0];$('feedback').textContent='';$('nextBtn').classList.add('hidden');$('answerList').innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'.  '+a;b.onclick=()=>answer(i);$('answerList').appendChild(b)});timer=setInterval(()=>{remaining--;$('timer').textContent=remaining+'s';$('timeBar').style.width=(remaining/20*100)+'%';if(remaining<=0)answer(-1)},1000)}
+function answer(choice){if(timer===null)return;clearInterval(timer);timer=null;let q=questions[index],correct=q[2],buttons=[...$('answerList').children];buttons.forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');if(i===choice&&choice!==correct)b.classList.add('wrong')});if(choice===correct){score++;$('feedback').textContent='Correct! +1 point';}else{$('feedback').textContent=choice===-1?'Time is up!':'Not quite. Correct answer: '+q[1][correct]}history.push({q:q[0],chosen:choice<0?'No answer':q[1][choice],correct:q[1][correct],ok:choice===correct});$('scoreNow').textContent='SCORE: '+score;$('nextBtn').textContent=index===9?'VIEW MY REPORT →':'NEXT QUESTION →';$('nextBtn').classList.remove('hidden')}
+function nextQuestion(){index++;if(index<10)renderQuestion();else finish()}
+function finish(){clearInterval(timer);timer=null;$('quizPane').classList.add('hidden');$('resultPane').classList.remove('hidden');$('finalScore').textContent=score+'/10';let key='mv_best_'+user+'_'+category+'_'+difficulty;let old=+(localStorage.getItem(key)||0);let isBest=score>old;if(isBest)localStorage.setItem(key,score);$('resultMessage').textContent=(isBest?'✦ NEW PERSONAL RECORD! ':'')+`You answered ${score} out of 10 correctly in ${category} (${difficulty}).`;let html='<h2 style="font-size:15px;margin-top:25px">ANSWER REPORT</h2>';history.forEach((h,i)=>html+=`<div class="record"><span>${i+1}. ${h.ok?'✓':'✕'} ${escapeHtml(h.q)}</span><span style="color:${h.ok?'#79c99a':'#e2a17c'}">${escapeHtml(h.correct)}</span></div>`);$('review').innerHTML=html}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function closeModal(){$('modal').classList.remove('show');clearInterval(timer);timer=null}
+function retry(){$('resultPane').classList.add('hidden');$('levelPane').classList.remove('hidden')}
+user=localStorage.getItem('mv_user')||'';if(user)$('userBadge').textContent=user.toUpperCase();
+</script></body></html>
